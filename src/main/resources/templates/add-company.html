@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Company</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h1>Add a New Company</h1>
+<form action="#" th:action="@{/signup/company}" th:object="${company}" method="post">
+    <input type="text" th:field="*{name}" placeholder="Company Name" />
+
+    <!-- New fields for location and distance -->
+    <input type="text" th:field="*{latitude}" placeholder="Latitude" />
+    <input type="text" th:field="*{longitude}" placeholder="Longitude" />
+    <input type="text" th:field="*{distance}" placeholder="Distance from Office" />
+
+    <button type="submit">Add Company</button>
+</form>
+
+
+<div th:if="${successMessage}" th:text="${successMessage}">
+    <!-- Success message will appear here after submitting the form -->
+</div>
+
+<a href="/companies">View All Companies</a>
+</body>
+</html>
